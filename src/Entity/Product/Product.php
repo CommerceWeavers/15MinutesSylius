@@ -16,6 +16,19 @@ class Product extends BaseProduct implements ProductInterface
 {
     use ProductTrait;
 
+    #[ORM\Column(name: 'manufakturer_sku', type: 'string', nullable: true)]
+    private ?string $manufacturerSku = null;
+
+    public function getManufacturerSku(): ?string
+    {
+        return $this->manufacturerSku;
+    }
+
+    public function setManufacturerSku(?string $manufacturerSku): void
+    {
+        $this->manufacturerSku = $manufacturerSku;
+    }
+
     protected function createTranslation(): ProductTranslationInterface
     {
         return new ProductTranslation();
