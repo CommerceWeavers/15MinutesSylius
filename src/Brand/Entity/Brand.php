@@ -11,6 +11,7 @@ use Sylius\Resource\Metadata\Delete;
 use Sylius\Resource\Metadata\Index;
 use Sylius\Resource\Metadata\Update;
 use Sylius\Resource\Model\ResourceInterface;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'app_brand')]
@@ -19,6 +20,7 @@ use Sylius\Resource\Model\ResourceInterface;
 #[Create(routePrefix: 'admin')]
 #[Update(routePrefix: 'admin')]
 #[Delete(routePrefix: 'admin')]
+#[UniqueEntity(fields: ['code'])]
 class Brand implements ResourceInterface
 {
     #[ORM\Id]
@@ -29,7 +31,7 @@ class Brand implements ResourceInterface
     #[ORM\Column(type: 'string', nullable: true)]
     private ?string $name = null;
 
-    #[Orm\Column(type: 'string', nullable: true)]
+    #[Orm\Column(type: 'string', unique: true, nullable: true)]
     private ?string $code = null;
 
     public function getId(): ?int

@@ -1,0 +1,5 @@
+app:
+    ui:
+        brand: 'Brand'
+        brands: 'Brands'
+
