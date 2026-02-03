@@ -1,2 +1,25 @@
 framework:
-    workflows: null
+    workflows:
+        app_brand:
+            type: 'state_machine'
+            marking_store:
+                type: 'method'
+                property: 'type'
+            supports:
+                - App\Brand\Entity\Brand
+            initial_marking: !php/enum App\Brand\Model\BrandType::Regular
+            places: !php/enum App\Brand\Model\BrandType
+            transitions:
+                mark_premium:
+                    from: !php/enum App\Brand\Model\BrandType::Regular
+                    to: !php/enum App\Brand\Model\BrandType::Premium
+                mark_supreme:
+                    from:
+                        - !php/enum App\Brand\Model\BrandType::Regular
+                        - !php/enum App\Brand\Model\BrandType::Premium
+                    to: !php/enum App\Brand\Model\BrandType::Supreme
+                degrade:
+                    from:
+                        - !php/enum App\Brand\Model\BrandType::Premium
+                        - !php/enum App\Brand\Model\BrandType::Supreme
+                    to: !php/enum App\Brand\Model\BrandType::Regular

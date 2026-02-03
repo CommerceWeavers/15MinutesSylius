@@ -40,3 +40,8 @@ services:
     App\Controller\:
         resource: '../src/Controller'
         tags: ['controller.service_arguments']
+
+    App\Brand\Form\Type\BrandType:
+        arguments:
+            - '%app.model.brand.class%'
+            - ['sylius']

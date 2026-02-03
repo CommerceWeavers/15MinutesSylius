@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Brand\Entity;
 
+use App\Brand\Form\Type\BrandType as BrandFormType;
+use App\Brand\Model\BrandType;
 use Doctrine\ORM\Mapping as ORM;
+use Sylius\Resource\Metadata\ApplyStateMachineTransition;
 use Sylius\Resource\Metadata\AsResource;
 use Sylius\Resource\Metadata\Create;
 use Sylius\Resource\Metadata\Delete;
@@ -15,11 +18,29 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'app_brand')]
-#[AsResource(section: 'admin', templatesDir: '@SyliusAdmin/shared/crud')]
+#[AsResource(section: 'admin', formType: BrandFormType::class, templatesDir: '@SyliusAdmin/shared/crud')]
 #[Index(routePrefix: 'admin', grid: 'app_admin_brand')]
 #[Create(routePrefix: 'admin')]
 #[Update(routePrefix: 'admin')]
 #[Delete(routePrefix: 'admin')]
+#[ApplyStateMachineTransition(
+    routePrefix: 'admin',
+    name: 'app_admin_brand_mark_premium',
+    stateMachineTransition: 'mark_premium',
+    stateMachineGraph: 'app_brand',
+)]
+#[ApplyStateMachineTransition(
+    routePrefix: 'admin',
+    name: 'app_admin_brand_mark_supreme',
+    stateMachineTransition: 'mark_supreme',
+    stateMachineGraph: 'app_brand',
+)]
+#[ApplyStateMachineTransition(
+    routePrefix: 'admin',
+    name: 'app_admin_brand_degrade',
+    stateMachineTransition: 'degrade',
+    stateMachineGraph: 'app_brand',
+)]
 #[UniqueEntity(fields: ['code'])]
 class Brand implements ResourceInterface
 {
@@ -33,6 +54,9 @@ class Brand implements ResourceInterface
 
     #[Orm\Column(type: 'string', unique: true, nullable: true)]
     private ?string $code = null;
+
+    #[ORM\Column(type: 'string', enumType: BrandType::class, options: ['default' => BrandType::Regular])]
+    private BrandType $type = BrandType::Regular;
 
     public function getId(): ?int
     {
@@ -57,5 +81,15 @@ class Brand implements ResourceInterface
     public function setCode(?string $code): void
     {
         $this->code = $code;
+    }
+
+    public function getType(): BrandType
+    {
+        return $this->type;
+    }
+
+    public function setType(BrandType $type): void
+    {
+        $this->type = $type;
     }
 }

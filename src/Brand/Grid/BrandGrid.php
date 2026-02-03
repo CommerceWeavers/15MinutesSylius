@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Brand\Grid;
 
 use App\Brand\Entity\Brand;
+use Sylius\Bundle\GridBundle\Builder\Action\ApplyTransitionAction;
 use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
@@ -25,12 +26,31 @@ final class BrandGrid extends AbstractGrid
             ->addField(StringField::create('id')->setLabel('#'))
             ->addField(StringField::create('name')->setLabel('Name'))
             ->addField(StringField::create('code')->setLabel('Code'))
+            ->addField(StringField::create('type')->setLabel('Type')->setPath('type.name'))
         ;
 
         $gridBuilder
             ->addAction(CreateAction::create(), 'main')
             ->addAction(UpdateAction::create(), 'item')
             ->addAction(DeleteAction::create(), 'item')
+            ->addAction(ApplyTransitionAction::create(
+                name: 'mark_premium',
+                route: 'app_admin_brand_mark_premium',
+                routeParameters: ['id' => 'resource.id'],
+                options: ['graph' => 'app_brand', 'transition' => 'mark_premium', 'class' => 'btn-purple', 'show_disabled' => false],
+            )->setIcon('tabler:star'), 'item')
+            ->addAction(ApplyTransitionAction::create(
+                name: 'mark_supreme',
+                route: 'app_admin_brand_mark_supreme',
+                routeParameters: ['id' => 'resource.id'],
+                options: ['graph' => 'app_brand', 'transition' => 'mark_supreme', 'class' => 'btn-yellow', 'show_disabled' => false],
+            )->setIcon('tabler:star'), 'item')
+            ->addAction(ApplyTransitionAction::create(
+                name: 'mark_degrade',
+                route: 'app_admin_brand_degrade',
+                routeParameters: ['id' => 'resource.id'],
+                options: ['graph' => 'app_brand', 'transition' => 'degrade', 'class' => 'btn-red', 'show_disabled' => false],
+            )->setIcon('tabler:chevrons-down'), 'item')
         ;
     }
 }
