@@ -1,7 +1,7 @@
 # @see https://stack.sylius.com/resource/index
 sylius_resource:
-    # Override default settings
-    #settings:
+    settings:
+        state_machine_component: winzou
 
     # Configure the mapping for your resources
     mapping:

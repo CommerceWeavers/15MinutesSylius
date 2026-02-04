@@ -83,13 +83,13 @@ class Brand implements ResourceInterface
         $this->code = $code;
     }
 
-    public function getType(): BrandType
+    public function getType(): string
     {
-        return $this->type;
+        return $this->type->name;
     }
 
-    public function setType(BrandType $type): void
+    public function setType(string $type): void
     {
-        $this->type = $type;
+        $this->type = BrandType::from($type);
     }
 }

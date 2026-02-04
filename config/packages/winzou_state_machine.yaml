@@ -1,0 +1,19 @@
+winzou_state_machine:
+    app_brand:
+        class: App\Brand\Entity\Brand
+        property_path: type
+        graph: app_brand
+        states:
+            - Regular
+            - Premium
+            - Supreme
+        transitions:
+            mark_premium:
+                from: [Regular]
+                to: Premium
+            mark_supreme:
+                from: [Regular, Premium]
+                to: Supreme
+            degrade:
+                from: [Premium, Supreme]
+                to: Regular
