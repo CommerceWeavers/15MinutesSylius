@@ -10,6 +10,7 @@ use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
+use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
@@ -27,7 +28,7 @@ final class BrandGrid extends AbstractGrid
             ->addField(StringField::create('name')->setLabel('Name'))
             ->addField(StringField::create('code')->setLabel('Code'))
             ->addField(StringField::create('email')->setLabel('Email'))
-            ->addField(StringField::create('type')->setLabel('Type')->setPath('type'))
+            ->addField(TwigField::create('type', 'admin/brand/grid/field/type.html.twig')->setLabel('Type'))
         ;
 
         $gridBuilder

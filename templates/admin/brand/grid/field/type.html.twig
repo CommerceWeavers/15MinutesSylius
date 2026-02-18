@@ -1,0 +1,7 @@
+{% set statesMap = {
+    'Regular': { color: 'primary' },
+    'Premium': { color: 'warning' },
+    'Supreme': { color: 'info' }
+} %}
+
+<span class="badge bg-{{ statesMap[data].color }}-lt">{{ data }}</span>
