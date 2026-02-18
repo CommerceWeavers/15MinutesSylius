@@ -26,6 +26,7 @@ final class BrandGrid extends AbstractGrid
             ->addField(StringField::create('id')->setLabel('#'))
             ->addField(StringField::create('name')->setLabel('Name'))
             ->addField(StringField::create('code')->setLabel('Code'))
+            ->addField(StringField::create('email')->setLabel('Email'))
             ->addField(StringField::create('type')->setLabel('Type')->setPath('type'))
         ;
 

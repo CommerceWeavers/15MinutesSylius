@@ -58,6 +58,9 @@ class Brand implements ResourceInterface
     #[ORM\Column(type: 'string', enumType: BrandType::class, options: ['default' => BrandType::Regular])]
     private BrandType $type = BrandType::Regular;
 
+    #[ORM\Column(type: 'string', nullable: true)]
+    private ?string $email = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -91,5 +94,15 @@ class Brand implements ResourceInterface
     public function setType(string $type): void
     {
         $this->type = BrandType::from($type);
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(?string $email): void
+    {
+        $this->email = $email;
     }
 }

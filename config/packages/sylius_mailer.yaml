@@ -1,0 +1,11 @@
+sylius_mailer:
+    sender:
+        name: My Store
+        address: contact@my-store.com
+    emails:
+        mark_premium_congratulations:
+            template: "Email/markPremiumCongratulations.html.twig"
+        mark_supreme_congratulations:
+            template: "Email/markSupremeCongratulations.html.twig"
+        degrade_notification:
+            template: "Email/markDegradeNotification.html.twig"
