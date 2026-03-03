@@ -41,6 +41,9 @@ services:
         resource: '../src/Controller'
         tags: ['controller.service_arguments']
 
+    App\Brand\Callback\BrandTransitionCallback:
+        public: true
+
     App\Brand\Form\Type\BrandType:
         arguments:
             - '%app.model.brand.class%'

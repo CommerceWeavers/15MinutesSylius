@@ -1,7 +1,7 @@
 # @see https://stack.sylius.com/resource/index
 sylius_resource:
     settings:
-        state_machine_component: symfony
+        state_machine_component: winzou
 
     # Configure the mapping for your resources
     mapping:

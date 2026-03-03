@@ -17,3 +17,17 @@ winzou_state_machine:
             degrade:
                 from: [Premium, Supreme]
                 to: Regular
+        callbacks:
+            after:
+                mark_premium_congratulation:
+                    on: ['mark_premium']
+                    do: ['@App\Brand\Callback\BrandTransitionCallback', 'handleMarkPremium']
+                    args: ['object']
+                mark_supreme_congratulation:
+                    on: ['mark_supreme']
+                    do: ['@App\Brand\Callback\BrandTransitionCallback', 'handleMarkSupreme']
+                    args: ['object']
+                degrade_notification:
+                    on: ['degrade']
+                    do: ['@App\Brand\Callback\BrandTransitionCallback', 'handleDegrade']
+                    args: ['object']
