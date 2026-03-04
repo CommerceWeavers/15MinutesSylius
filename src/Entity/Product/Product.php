@@ -43,6 +43,32 @@ class Product extends BaseProduct implements ProductInterface
         $this->manufacturerSku = $manufacturerSku;
     }
 
+    public function countPositiveReviews(): int
+    {
+        $count = 0;
+
+        foreach ($this->getAcceptedReviews() as $review) {
+            if ($review->getRating() >= 4) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    public function countNegativeReviews(): int
+    {
+        $count = 0;
+
+        foreach ($this->getAcceptedReviews() as $review) {
+            if ($review->getRating() < 4) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
     protected function createTranslation(): ProductTranslationInterface
     {
         return new ProductTranslation();

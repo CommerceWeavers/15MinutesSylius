@@ -131,4 +131,25 @@ class Brand implements ResourceInterface
     {
         return $this->products->count();
     }
+
+    public function countNegativeReviews(): int
+    {
+        $count = 0;
+        /** @var Product $product */
+        foreach ($this->getProducts() as $product) {
+            $count += $product->countNegativeReviews();
+        }
+
+        return $count;
+    }
+
+    public function countPositiveReviews(): int
+    {
+        $count = 0;
+        foreach ($this->getProducts() as $product) {
+            $count += $product->countPositiveReviews();
+        }
+
+        return $count;
+    }
 }
