@@ -1,0 +1,7 @@
+sylius_fixtures:
+    suites:
+        15_minutes_sylius:
+            fixtures:
+                brand:
+                    options:
+                        count: 10
