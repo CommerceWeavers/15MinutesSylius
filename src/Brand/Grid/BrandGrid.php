@@ -28,6 +28,7 @@ final class BrandGrid extends AbstractGrid
             ->addField(StringField::create('name')->setLabel('Name'))
             ->addField(StringField::create('code')->setLabel('Code'))
             ->addField(StringField::create('email')->setLabel('Email'))
+            ->addField(StringField::create('productsCount')->setLabel('Products')->setPath('countProducts'))
             ->addField(TwigField::create('type', 'admin/brand/grid/field/type.html.twig')->setLabel('Type'))
         ;
 

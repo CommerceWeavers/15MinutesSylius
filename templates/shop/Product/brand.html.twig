@@ -1,0 +1,5 @@
+{% set product = hookable_metadata.context.product %}
+
+{% if product.brand is not null %}
+<br/><small class="text-body-tertiary">Brand: {{ product.brand.name }}</small>
+{% endif %}

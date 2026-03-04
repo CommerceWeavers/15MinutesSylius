@@ -6,6 +6,9 @@ namespace App\Brand\Entity;
 
 use App\Brand\Form\Type\BrandType as BrandFormType;
 use App\Brand\Model\BrandType;
+use App\Entity\Product\Product;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Sylius\Resource\Metadata\ApplyStateMachineTransition;
 use Sylius\Resource\Metadata\AsResource;
@@ -61,6 +64,14 @@ class Brand implements ResourceInterface
     #[ORM\Column(type: 'string', nullable: true)]
     private ?string $email = null;
 
+    #[ORM\OneToMany(targetEntity: Product::class, mappedBy: 'brand')]
+    private Collection $products;
+
+    public function __construct()
+    {
+        $this->products = new ArrayCollection();
+    }
+
     public function getId(): ?int
     {
         return $this->id;
@@ -104,5 +115,20 @@ class Brand implements ResourceInterface
     public function setEmail(?string $email): void
     {
         $this->email = $email;
+    }
+
+    public function getProducts(): Collection
+    {
+        return $this->products;
+    }
+
+    public function setProducts(Collection $products): void
+    {
+        $this->products = $products;
+    }
+
+    public function countProducts(): int
+    {
+        return $this->products->count();
     }
 }
