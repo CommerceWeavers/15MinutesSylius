@@ -24,3 +24,8 @@ sylius_shop_request_password_reset_token_redirect:
     defaults:
         route: sylius_shop_request_password_reset_token
         permanent: false
+
+app_quick_checkout:
+    path: /quick-checkout
+    methods: [POST]
+    controller: App\QuickCheckout\Action\QuickCheckoutAction

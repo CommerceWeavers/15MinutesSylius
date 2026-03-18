@@ -1,0 +1,9 @@
+{% set variantId = hookable_metadata.context.variant.id %}
+
+<form method="post" action="{{ path('app_quick_checkout') }}">
+    <input type="hidden" name="variantId" value="{{ variantId }}"/>
+    <button type="submit" class="btn btn-warning" id="quick-checkout-button">
+        Quick checkout
+    </button>
+</form>
+<br/>

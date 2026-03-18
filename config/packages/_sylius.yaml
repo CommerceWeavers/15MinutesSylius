@@ -297,6 +297,9 @@ sylius_twig_hooks:
                 priority: 525
 
         'sylius_shop.product.show.content.info.summary':
+            quick_checkout:
+                template: 'shop/Product/quickCheckout.html.twig'
+                priority: 95
             manufacturer_sku:
                 template: 'shop/Product/manufacturerSku.html.twig'
                 priority: -50
