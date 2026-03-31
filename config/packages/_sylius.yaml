@@ -9,6 +9,14 @@ imports:
 
 parameters:
     sylius_core.public_dir: '%kernel.project_dir%/public'
+    sylius.order_processing.adjustment_clearing_types:
+      - !php/const Sylius\Component\Core\Model\AdjustmentInterface::ORDER_ITEM_PROMOTION_ADJUSTMENT
+      - !php/const Sylius\Component\Core\Model\AdjustmentInterface::ORDER_PROMOTION_ADJUSTMENT
+      - !php/const Sylius\Component\Core\Model\AdjustmentInterface::ORDER_SHIPPING_PROMOTION_ADJUSTMENT
+      - !php/const Sylius\Component\Core\Model\AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT
+      - !php/const Sylius\Component\Core\Model\AdjustmentInterface::SHIPPING_ADJUSTMENT
+      - !php/const Sylius\Component\Core\Model\AdjustmentInterface::TAX_ADJUSTMENT
+      - brand_discount
 
 sylius_addressing:
     resources:
@@ -306,3 +314,8 @@ sylius_twig_hooks:
             brand:
                 template: 'shop/Product/brand.html.twig'
                 priority: -75
+
+        'sylius_shop.cart.index.content.form.sections.general.summary':
+            brand_discount:
+                template: 'shop/Brand/Cart/brandDiscount.html.twig'
+                priority: 250
