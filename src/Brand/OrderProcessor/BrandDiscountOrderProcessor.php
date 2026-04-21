@@ -13,7 +13,6 @@ use Sylius\Component\Order\Model\AdjustmentInterface;
 use Sylius\Component\Order\Model\OrderInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
 
-#[AsOrderProcessor(20)]
 final readonly class BrandDiscountOrderProcessor implements OrderProcessorInterface
 {
     public function __construct(

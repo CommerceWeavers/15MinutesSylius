@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity\Order;
 
+use App\Brand\Entity\Brand;
+use App\Entity\Product\Product;
 use Doctrine\ORM\Mapping as ORM;
 use Sylius\Component\Core\Model\Order as BaseOrder;
 use Sylius\MolliePlugin\Entity\AbandonedEmailOrderTrait;
@@ -20,4 +22,18 @@ class Order extends BaseOrder implements OrderInterface
     use QRCodeOrderTrait;
     use RecurringOrderTrait;
     use AbandonedEmailOrderTrait;
+
+    public function getMainBrand(): ?Brand
+    {
+        foreach ($this->getItems() as $item) {
+            /** @var ?Product $product */
+            $product = $item->getProduct();
+            $brand = $product->getBrand();
+            if ($brand !== null) {
+                return $brand;
+            }
+        }
+
+        return null;
+    }
 }

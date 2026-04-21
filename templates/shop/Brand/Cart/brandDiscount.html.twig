@@ -1,5 +1,7 @@
 {% set cart = get_hookable_metadata().context.cart %}
-{% set brandDiscount = cart.getAdjustmentsTotalRecursively('brand_discount') %}
+{% set brandDiscount = cart.getAdjustmentsTotalRecursively(
+    constant('App\\Promotion\\Action\\BrandTypeBasedPercentagePromotionActionCommand::ADJUSTMENT_TYPE')
+) %}
 
 {% if brandDiscount != 0 %}
 <div class="hstack gap-2 mb-2">
